@@ -1,0 +1,20 @@
+#!/bin/bash
+
+if [ $# -ne 1 ]; then
+    echo "Kasutamine: $0 kasutajad_fail"
+    exit 1
+fi
+
+fail=$1
+logifail="loodud_kasutajad_paroolidega.log"
+
+> "$logifail"
+
+while read kasutaja; do
+    parool=$(pwgen 8 1)
+    useradd -m "$kasutaja"
+    echo "$kasutaja:$parool" | chpasswd
+    echo "$kasutaja:$parool" >> "$logifail"
+done < "$fail"
+
+echo "Kasutajad loodud ja logitud faili $logifail"

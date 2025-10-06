@@ -1,0 +1,30 @@
+#!/bin/bash
+# kasutajate lisamise skript
+
+if [ $# -ne 1 ]; then
+    echo "Kasutusjuhend: $0 kasutajad"
+else
+    kasutajad=$1
+    if [ -f $kasutajad -a -r $kasutajad ]; then
+        echo "failid on korras"
+        for rida in $(paste -d: $kasutajad $paroolid)
+        do
+            # sellega peaks faili sisu olema nähtav, kui fail on kätte saadav ja nüüd echo asemel tuleb kutsuda vajalik skript
+            # echo $nimi
+            kasutajanimi=$(echo "$rida")
+            sh lisa_kasutaja $kasutajanimi # sellega me laseme lisa kasutaja skripti tööle
+            
+            # genereerime kasutajale parooli
+            parool=$(pwgen -s 8 1)
+            
+            # määrame genereeritud parool kasutajale
+            echo "$kasutajanimi:$parool" | chpasswd
+            echo "$kasutajanimi - $parool" >> loodud_kasutajad_paroolidega
+        done
+    else 
+        echo "probleem failiga $failinimi"
+    fi
+fi
+kasutaja1 - kvQoDDw0
+kasutaja2 - lcxme2HJ
+kasutaja3 - W7SxqtW2
